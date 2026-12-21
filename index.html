@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kashi Rickshaw 3D</title>
+<meta name="claude:search" content="A realistic-style 3D driving game set in Varanasi, like a small GTA. Sit in the driver's seat of an auto-rickshaw with handlebar and dashboard, or switch to a chase camera. Steer with on-screen arrows or a wheel, use gas and brake pedals, dodge cows and pedestrians, and drop tourists at the ghats on the Ganga.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="hud"><div id="money">₹0</div><div id="obj"></div><div id="bar"><div id="fill"></div></div></div>
+<div id="law" style="position:fixed;left:10px;top:calc(92px + env(safe-area-inset-top,0px));color:#fff;font:bold 14px Georgia,serif;text-shadow:0 1px 3px #000;pointer-events:none"></div><style>#bell{position:fixed;left:10px;top:150px;width:48px;height:48px;border-radius:50%;background:var(--panel);border:2px solid var(--saffron);color:var(--ink);z-index:5}#dot{display:none;position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#e11}#req{display:none;position:fixed;left:10px;top:206px;max-width:240px;background:var(--panel);color:var(--ink);border:2px solid var(--saffron);border-radius:8px;padding:12px;z-index:6;font:14px Georgia}#req button{margin:8px 8px 0 0;padding:8px 14px}#warn{position:fixed;left:0;right:0;top:30%;text-align:center;color:#fff;font:bold 24px Georgia;text-shadow:0 2px 6px #900;pointer-events:none}</style><button id="bell" aria-label="Bookings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><i id="dot"></i></button><div id="req"><div id="rt"></div><button id="ok">Accept</button><button id="no">Decline</button></div><div id="warn"></div><div id="arrow">▲</div><div id="dist"></div><div id="toast"></div>
+<canvas id="mm" width="260" height="260"></canvas>
+<div id="wheel"><svg viewBox="-50 -50 100 100"><circle r="40" fill="rgba(28,19,13,.35)"/><circle r="40" fill="none" stroke="#1d1d1d" stroke-width="9"/><circle r="40" fill="none" stroke="#f28c18" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M-40 0H40M0 0V40" stroke="#1d1d1d" stroke-width="7"/><circle r="10" fill="#f28c18"/><rect x="-3" y="-46" width="6" height="12" rx="2" fill="#e53935"/></svg></div>
+<button class="pedal" id="brake">BRAKE</button>
+<button class="pedal" id="gas">GAS</button>
+<button class="rb" id="honk" aria-label="Honk (H)" title="Honk (H)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10v4h4l9 5V5l-9 5zM19 9q2 3 0 6"/></svg></button>
+<button class="rb" id="view" aria-label="Camera (C)" title="Camera (C)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<button class="rb" id="gfx">Lite</button>
+<div id="intro"><div class="box"><h1>Kashi Rickshaw 3D</h1>
+<p>You are the driver. Pick up tourists in the galis of Varanasi and drop them at the right ghat before time runs out. Watch for cows and people.</p>
+<p><b>Steer:</b> arrow buttons on phones, wheel on desktop. <b>Gas / Brake:</b> pedals bottom right. Hold brake when stopped to reverse. <b>View</b> switches between the driver's seat and a chase camera.</p>
+<p>Keyboard: arrows or WASD, space to honk, C for view. Best in landscape.</p>
+<p id="introMsg" style="color:#ffb199;font-size:14px"></p><button id="go">Start driving</button></div></div>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ if(window.__start){window.__start();return}
+ document.getElementById('introMsg').textContent='The 3D game did not start: '+(window.__err||window.__fail||'no error was reported, so this browser may be blocking WebGL or the 3D library.');
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="window.__fail='the 3D library could not be downloaded'"></script>
+<script>const hooks=[],V={max:27,acc:15,brk:42,turn:1.7,grip:1,tank:100,orbit:0},WALK=[[0,190,0,190],[-400,-210,0,190]];let paused=false,fuel=100;</script>
+<script src="js/01-core.js"></script>
+<script src="js/02-world.js"></script>
+<script src="js/03-auto.js"></script>
+<script src="js/04-cows-people.js"></script>
+<script src="js/05-highway-vrindavan.js"></script>
+<script src="js/06-minimap-audio-controls.js"></script>
+<script src="js/07-bookings.js"></script>
+<script src="js/08-physics.js"></script>
+<script src="js/09-cow-police.js"></script>
+<script src="js/10-update-draw.js"></script>
+
+<script src="js/11-mood.js"></script>
+<script src="js/12-garage.js"></script>
+<script src="js/13-fuel.js"></script>
+<script src="js/14-weather.js"></script>
+<script src="js/15-cities.js"></script>
+<script src="js/16-life-sound-camera.js"></script>
+<script src="js/17-world.js"></script>
+<script src="js/18-traffic.js"></script>
+<script src="js/19-walk.js"></script>
+<script src="js/20-story.js"></script>
+<script src="js/21-radio.js"></script>
+<script src="js/22-performance.js"></script>
+<script src="js/23-extras.js"></script>
+<script src="js/24-vice.js"></script>
+<script src="js/99-start.js"></script>
+</body>
+</html>
