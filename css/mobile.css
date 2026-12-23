@@ -1,0 +1,54 @@
+/* phone and tablet layout. "html body" outranks the styles the game adds from its scripts */
+#turn{display:none;position:fixed;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#120c08f7;color:#fff3dc;text-align:center}
+#turn .ph{font-size:64px;animation:turn 1.8s ease-in-out infinite}
+#turn h2{margin:0;color:#f28c18}
+#turn button{padding:12px 18px;border-radius:10px;border:2px solid #f28c18;background:#1c130d;color:#fff3dc;font:bold 15px Georgia,serif}
+@keyframes turn{0%,20%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+html body #dock #bell{position:relative!important;left:0;top:0}
+#intro{z-index:40}
+#intro .box{max-height:100%;overflow:auto;box-sizing:border-box}
+button,canvas,#wheel{touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.sheet,#gar,#intro .box{touch-action:pan-y}
+
+@media (pointer:coarse){
+ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
+ html body #left{left:calc(6px + env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));width:200px}
+ html body #left #hud{padding:5px 9px;font-size:11px;line-height:1.25}
+ html body #hud div{font-size:11px}
+ html body #hud #money{font-size:17px}
+ html body #left .bar{margin:2px 0}
+ html body #dock{gap:5px;margin-top:6px;width:262px}
+ html body #dock button{width:39px;height:39px;font-size:19px;border-radius:12px}
+ html body #mm{width:96px;height:96px;right:calc(8px + env(safe-area-inset-right,0px));top:calc(6px + env(safe-area-inset-top,0px))}
+ html body .rb{width:44px;height:44px;font-size:19px;top:calc(6px + env(safe-area-inset-top,0px))}
+ html body #gfx{font-size:12px;right:calc(212px + env(safe-area-inset-right,0px))}
+ html body #view{right:calc(162px + env(safe-area-inset-right,0px))}
+ html body #honk{right:calc(112px + env(safe-area-inset-right,0px))}
+ html body #rot{display:none}
+ body>div[style*="top: 150px"]{top:108px!important;font-size:11px!important}
+ html body .ar{width:74px;height:74px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-left:env(safe-area-inset-left,0px)}
+ html body .pedal{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ html body #gas{width:70px;height:100px;right:calc(10px + env(safe-area-inset-right,0px))}
+ html body #brake{width:76px;height:80px;right:calc(90px + env(safe-area-inset-right,0px))}
+ html body .act{width:52px;height:52px;font-size:22px}
+ html body #punch,html body #shoot{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+ html body #punch{right:calc(18px + env(safe-area-inset-right,0px))}
+ html body #shoot{right:calc(82px + env(safe-area-inset-right,0px))}
+ html body #lu,html body #ld{right:calc(180px + env(safe-area-inset-right,0px))}
+ html body #lu{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ html body #ld{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ html body #arrow{top:calc(4px + env(safe-area-inset-top,0px))}
+ html body #dist{top:calc(46px + env(safe-area-inset-top,0px))}
+ html body #stars{top:66px!important;font-size:18px!important}
+ html body #req{top:72px!important;left:50%!important;transform:translateX(-50%);width:230px}
+ html body #toast{font-size:15px;top:30%;max-width:80vw;white-space:normal;width:max-content;text-align:center;pointer-events:none}
+ html body .sheet,html body #gar{max-height:92%;overflow:auto;box-sizing:border-box}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ html body #gfx,html body #view,html body #honk{right:calc(8px + env(safe-area-inset-right,0px))}
+ html body #honk{top:calc(110px + env(safe-area-inset-top,0px))}
+ html body #view{top:calc(160px + env(safe-area-inset-top,0px))}
+ html body #gfx{top:calc(210px + env(safe-area-inset-top,0px))}
+ body>div[style*="top: 150px"]{top:264px!important}
+ html body #arrow,html body #dist{left:58%}
+}
